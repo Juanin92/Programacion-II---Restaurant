@@ -1,9 +1,9 @@
 package cl.juanClaveria.restaurant
 
 import android.os.Bundle
+import android.text.Editable
 import android.text.TextWatcher
 import android.widget.EditText
-import android.widget.Switch
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -56,5 +56,50 @@ class MainActivity : AppCompatActivity() {
         cazuela = ItemMenu("Cazuela", "10000")
         cuentaMesa = CuentaMesa(1)
         cuentaMesa.aceptaPropina = swPropina.isChecked
+
+        etCantidadPastel.addTextChangedListener(object : TextWatcher{
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                actualizarCuenta()
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        etCantidadCazuela.addTextChangedListener(object : TextWatcher{
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                actualizarCuenta()
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        swPropina.setOnCheckedChangeListener { _, isChecked ->
+            cuentaMesa.aceptaPropina = isChecked
+            actualizarCuenta()
+        }
+    }
+
+    private fun actualizarCuenta(){
+        val cantidadPastel = etCantidadPastel.text.toString().toIntOrNull() ?: 0
+        val cantidadCazuela = etCantidadCazuela.text.toString().toIntOrNull() ?: 0
+
+        val itemPastel = ItemMesa(pastel, cantidadPastel)
+        val itemCazuela = ItemMesa(cazuela, cantidadCazuela)
+
+        cuentaMesa.agregarItem(itemPastel)
+        cuentaMesa.agregarItem(itemCazuela)
+
+        tvSubtotalPastel.text = formatoPesos.format(itemPastel.calcularSubtotal())
+        tvSubtotalCazuela.text = formatoPesos.format(itemCazuela.calcularSubtotal())
+
+        tvMontoComida.text = formatoPesos.format(cuentaMesa.calcularTotalSinPropina())
+        tvMontoPropina.text = formatoPesos.format(cuentaMesa.calcularPropina())
+        tvMontoTotal.text = formatoPesos.format(cuentaMesa.calcularTotalConPropina())
     }
 }
