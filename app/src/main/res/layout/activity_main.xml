@@ -56,8 +56,8 @@
 
     <EditText
         android:id="@+id/etCantidadPastel"
-        android:layout_width="60dp"
-        android:layout_height="48dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginStart="8dp"
         android:hint="0"
         android:text="00"
@@ -86,7 +86,6 @@
         android:textStyle="bold"
         app:layout_constraintStart_toEndOf="@+id/ivCazuela"
         app:layout_constraintTop_toTopOf="@+id/ivCazuela"
-
         tools:layout_editor_absoluteX="150dp"
         tools:layout_editor_absoluteY="363dp" />
 
@@ -100,8 +99,8 @@
 
     <EditText
         android:id="@+id/etCantidadCazuela"
-        android:layout_width="60dp"
-        android:layout_height="48dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginStart="8dp"
         android:hint="0"
         android:text="00"
@@ -123,15 +122,20 @@
         android:id="@+id/tvLabelComida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
         android:text="Comida"
+        android:textSize="16sp"
+        android:textStyle="bold"
         tools:layout_editor_absoluteX="106dp"
         tools:layout_editor_absoluteY="551dp" />
 
     <TextView
-        android:id="@+id/textView11"
+        android:id="@+id/tvMontoComida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:layout_marginStart="16dp"
+        android:text="$0"
+        android:textSize="16sp"
         tools:layout_editor_absoluteX="188dp"
         tools:layout_editor_absoluteY="549dp" />
 
@@ -139,15 +143,20 @@
         android:id="@+id/tvLabelPropina"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
         android:text="Propina"
+        android:textSize="16sp"
+        android:textStyle="bold"
         tools:layout_editor_absoluteX="106dp"
         tools:layout_editor_absoluteY="585dp" />
 
     <TextView
-        android:id="@+id/textView13"
+        android:id="@+id/tvMontoPropina"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:layout_marginStart="16dp"
+        android:text="$0"
+        android:textSize="16sp"
         tools:layout_editor_absoluteX="188dp"
         tools:layout_editor_absoluteY="583dp" />
 
@@ -155,7 +164,10 @@
         android:id="@+id/tvLabelTotal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
         android:text="TOTAL"
+        android:textSize="16sp"
+        android:textStyle="bold"
         tools:layout_editor_absoluteX="106dp"
         tools:layout_editor_absoluteY="618dp" />
 
@@ -163,15 +175,20 @@
         android:id="@+id/textView15"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TOTAL"
+        android:layout_marginStart="16dp"
+        android:text="$0"
+        android:textSize="16sp"
+        android:textStyle="bold"
         tools:layout_editor_absoluteX="188dp"
         tools:layout_editor_absoluteY="616dp" />
 
     <Switch
-        android:id="@+id/switch1"
+        android:id="@+id/swPropina"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:checked="true"
         tools:layout_editor_absoluteX="55dp"
-        tools:layout_editor_absoluteY="580dp" />
+        tools:layout_editor_absoluteY="585dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
